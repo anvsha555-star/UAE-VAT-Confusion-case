@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE VAT — Confusing Areas & Critical Timelines</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e28;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #e8e6df;
+    --text2: #9b9890;
+    --text3: #5a5855;
+    --gold: #c9a84c;
+    --gold2: #f0d080;
+    --gold-dim: rgba(201,168,76,0.12);
+    --teal: #3fcfaa;
+    --teal-dim: rgba(63,207,170,0.1);
+    --red: #e05c5c;
+    --red-dim: rgba(224,92,92,0.1);
+    --purple: #9b8fee;
+    --purple-dim: rgba(155,143,238,0.1);
+    --amber: #e8a045;
+    --amber-dim: rgba(232,160,69,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 48px 32px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold2);
+  }
+  .header p {
+    color: var(--text2);
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 560px;
+  }
+  .header-line {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 16px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Confusing area cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { border-color: var(--border2); background: var(--bg3); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    border-radius: 10px 0 0 10px;
+  }
+  .card.gold::before { background: var(--gold); }
+  .card.teal::before { background: var(--teal); }
+  .card.red::before { background: var(--red); }
+  .card.purple::before { background: var(--purple); }
+  .card.amber::before { background: var(--amber); }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-title.gold { color: var(--gold2); }
+  .card-title.teal { color: var(--teal); }
+  .card-title.red { color: #f08080; }
+  .card-title.purple { color: var(--purple); }
+  .card-title.amber { color: var(--amber); }
+
+  .confusion-point {
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+    border-left: 2px solid var(--border);
+  }
+  .confusion-point strong {
+    color: var(--text);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .trap-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .trap-badge.gold { background: var(--gold-dim); color: var(--gold); }
+  .trap-badge.teal { background: var(--teal-dim); color: var(--teal); }
+  .trap-badge.red { background: var(--red-dim); color: var(--red); }
+  .trap-badge.purple { background: var(--purple-dim); color: var(--purple); }
+  .trap-badge.amber { background: var(--amber-dim); color: var(--amber); }
+
+  /* Full width card */
+  .card-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Timeline section */
+  .timeline {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .timeline-header {
+    background: var(--bg3);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 2fr 1.5fr;
+    gap: 12px;
+  }
+  .timeline-header span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+  .timeline-row {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 2fr 1.5fr;
+    gap: 12px;
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .timeline-row:hover { background: var(--bg3); }
+  .timeline-row:last-child { border-bottom: none; }
+  .tl-area { font-size: 13px; font-weight: 500; color: var(--text); }
+  .tl-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tl-time.critical { color: var(--red); }
+  .tl-time.important { color: var(--amber); }
+  .tl-time.standard { color: var(--teal); }
+  .tl-note { font-size: 12px; color: var(--text2); line-height: 1.4; }
+  .tl-penalty { font-size: 11px; border-radius: 5px; padding: 3px 8px; font-weight: 500; }
+  .tl-penalty.high { background: var(--red-dim); color: var(--red); }
+  .tl-penalty.med { background: var(--amber-dim); color: var(--amber); }
+  .tl-penalty.low { background: var(--teal-dim); color: var(--teal); }
+
+  /* Quick fire rules */
+  .quickfire {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .qf-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .qf-q {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .qf-a {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .qf-a.yes { color: var(--teal); }
+  .qf-a.no { color: var(--red); }
+  .qf-a.cond { color: var(--amber); }
+
+  /* Memory tricks */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .memory-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .memory-rule {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--gold2);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .memory-explain {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+  }
+  .footer-right {
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .quickfire { grid-template-columns: 1fr 1fr; }
+    .memory-grid { grid-template-columns: 1fr; }
+    .timeline-header, .timeline-row { grid-template-columns: 1.5fr 1fr 2fr; }
+    .timeline-header span:last-child, .timeline-row > *:last-child { display: none; }
+    body { padding: 24px 16px; }
+    .header h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-line"></div>
+  <div class="header-tag">UAE VAT Reference Guide</div>
+  <h1>Most Confusing Areas &<br><em>Critical Timelines</em></h1>
+  <p>A practical advisory reference covering the highest-risk areas, common traps, and every time limit you must remember under UAE VAT law.</p>
+</div>
+
+<!-- Section 1: Confusing Areas -->
+<div class="section-title">Confusing areas — where advisors get it wrong</div>
+
+<div class="card-grid">
+
+  <!-- Card 1 -->
+  <div class="card gold">
+    <div class="card-num">01</div>
+    <div class="trap-badge gold">Most confused</div>
+    <div class="card-title gold">Zero rated vs exempt — the critical difference</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      Both charge 0% to the customer — people treat them the same.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      Zero rated = taxable supply at 0% — input VAT fully recoverable. Exempt = not taxable — input VAT blocked. Making exempt supplies is costly; zero rated is not.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      Residential property resale is exempt. First supply of new residential is zero rated. Same building, different VAT treatment based on who is selling and when.
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card teal">
+    <div class="card-num">02</div>
+    <div class="trap-badge teal">Designated zones</div>
+    <div class="card-title teal">DZ treatment — goods only, never services</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      Businesses in free zones assume all their transactions are VAT-free.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      DZ protection applies to physical goods only — and only when goods stay under customs control. Services between DZ entities are always 5% VAT, no exception.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      DZ company pays management fees, IT services or rent to another DZ company — all standard rated at 5%.
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card red">
+    <div class="card-num">03</div>
+    <div class="trap-badge red">High penalty risk</div>
+    <div class="card-title red">Reverse charge — partial exempt businesses</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      Businesses treat reverse charge as a wash entry (output = input, net zero).
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      For partially exempt businesses, the input VAT on reverse charge is only partially recoverable. The irrecoverable portion is a real hard cost — often missed in budgeting.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      Bank receives IT services from overseas vendor. Reverse charge = AED 50,000 output VAT. Only 30% recoverable = AED 35,000 hard cost. Often unbudgeted.
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="card purple">
+    <div class="card-num">04</div>
+    <div class="trap-badge purple">Registration</div>
+    <div class="card-title purple">EDR vs TRN — applied is not registered</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      Businesses start charging VAT the moment they apply, or wait until TRN arrives to account for supplies made after EDR.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      You can only charge VAT from the Effective Date of Registration (EDR). Supplies between EDR and TRN receipt must be retrospectively invoiced with VAT once TRN is issued.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      EDR is 1 Jan, TRN arrives 15 Feb — all supplies in January need tax invoices reissued. If contract had no VAT clause, the supplier absorbs the VAT.
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="card amber">
+    <div class="card-num">05</div>
+    <div class="trap-badge amber">Real estate</div>
+    <div class="card-title amber">Mixed-use property — partial exemption trap</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      Developer recovers all input VAT on construction costs.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      Residential floors are zero rated (first supply) or exempt (subsequent). Commercial floors are standard rated. Input VAT must be apportioned — only commercial portion's input VAT is fully recoverable.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      A tower with 60% residential, 40% commercial — recovering 100% of construction input VAT is wrong. FTA will assess the 60% residential portion.
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="card gold">
+    <div class="card-num">06</div>
+    <div class="trap-badge gold">Financial services</div>
+    <div class="card-title gold">Fee-based vs margin-based financial services</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      All bank / financial services are assumed to be exempt.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      Margin-based income (interest, profit) = exempt. Explicit fee-based services (arrangement fees, advisory, management) = standard rated 5%. Life insurance = exempt. General insurance = 5%.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      A loan arrangement fee charged by the bank is 5% VAT. The interest on the same loan is exempt. Same transaction, two different treatments.
+    </div>
+  </div>
+
+  <!-- Card 7 -->
+  <div class="card teal">
+    <div class="card-num">07</div>
+    <div class="trap-badge teal">Advances</div>
+    <div class="card-title teal">Advance payments — tax point triggers immediately</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      VAT is accounted for when the supply is made, not when cash is received.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      Receipt of advance payment creates an immediate tax point. VAT is due in the return period the advance is received — even if supply happens next quarter.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      Q4 advance, Q1 supply — VAT declared in Q1 return = underdeclaration in Q4. FTA penalty applies on the Q4 shortfall.
+    </div>
+  </div>
+
+  <!-- Card 8 -->
+  <div class="card red">
+    <div class="card-num">08</div>
+    <div class="trap-badge red">Deemed supply</div>
+    <div class="card-title red">Deemed supply — gifts, samples & personal use</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      Giving goods away for free means no VAT as there is no consideration.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      Gifts over AED 500 per person per year are deemed supplies — output VAT at open market value must be accounted for. Personal use of business assets on which input was claimed also triggers deemed supply.
+    </div>
+    <div class="confusion-point">
+      <strong>Classic trap</strong>
+      Company gives client a AED 800 gift hamper. No VAT charged. FTA deems this a supply — output VAT = AED 38 (5/105 × 800) owed.
+    </div>
+  </div>
+
+  <!-- Card 9 - full width -->
+  <div class="card purple card-full">
+    <div class="card-num">09</div>
+    <div class="trap-badge purple">Export</div>
+    <div class="card-title purple">Export zero rating — evidence failure turns 0% into 5%</div>
+    <div class="confusion-point">
+      <strong>The confusion</strong>
+      If goods leave the UAE the supply is automatically zero rated.
+    </div>
+    <div class="confusion-point">
+      <strong>The truth</strong>
+      Zero rating is conditional — goods must leave within 90 days AND you must hold documentary proof (customs exit certificate, airway bill, commercial invoice, packing list). Failure to obtain evidence = 5% VAT assessed on the full sale value. For high-value exports this is a catastrophic margin hit.
+    </div>
+  </div>
+
+</div>
+
+<!-- Section 2: Critical Time Limits -->
+<div class="section-title">Critical time limits — every deadline you must know</div>
+
+<div class="timeline">
+  <div class="timeline-header">
+    <span>Area / Event</span>
+    <span>Time Limit</span>
+    <span>What triggers / what happens</span>
+    <span>Penalty risk</span>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Mandatory VAT registration</div>
+    <div class="tl-time critical">30 days</div>
+    <div class="tl-note">From the date taxable supplies exceed AED 375,000. Apply within 30 days or face late registration penalty.</div>
+    <div class="tl-penalty high">AED 20,000</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Tax invoice issuance</div>
+    <div class="tl-time critical">14 days</div>
+    <div class="tl-note">Must issue tax invoice within 14 days of the date of supply or receipt of advance payment.</div>
+    <div class="tl-penalty high">AED 5,000 per invoice</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Export evidence — zero rating</div>
+    <div class="tl-time critical">90 days</div>
+    <div class="tl-note">Goods must physically leave the UAE within 90 days of supply date. Export documents must be obtained within this window.</div>
+    <div class="tl-penalty high">5% VAT assessed on sale</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">VAT return filing — quarterly</div>
+    <div class="tl-time important">28 days</div>
+    <div class="tl-note">VAT return and payment due 28 days after end of each tax period (monthly or quarterly).</div>
+    <div class="tl-penalty high">AED 1,000 first late / AED 2,000 repeat</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">VAT refund application</div>
+    <div class="tl-time standard">No fixed limit</div>
+    <div class="tl-note">Refund claimed via VAT return. FTA has 20 business days to approve or request clarification. Complex refunds may take longer.</div>
+    <div class="tl-penalty low">FTA may offset against liabilities</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Credit note issuance</div>
+    <div class="tl-time important">14 days</div>
+    <div class="tl-note">Must issue credit note within 14 days of the event that requires adjustment (return, cancellation, price reduction).</div>
+    <div class="tl-penalty med">AED 5,000 per credit note</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">VAT deregistration application</div>
+    <div class="tl-time critical">20 business days</div>
+    <div class="tl-note">Must apply within 20 business days of the date taxable supplies fall below AED 375,000 for 12 consecutive months.</div>
+    <div class="tl-penalty high">AED 10,000</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Voluntary deregistration</div>
+    <div class="tl-time standard">After 12 months</div>
+    <div class="tl-note">Cannot voluntarily deregister until at least 12 months after the effective registration date.</div>
+    <div class="tl-penalty low">Application rejected</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Record keeping</div>
+    <div class="tl-time important">5 years</div>
+    <div class="tl-note">All VAT records, invoices, returns and supporting documents must be retained for 5 years (15 years for real estate transactions).</div>
+    <div class="tl-penalty high">AED 10,000 — AED 50,000</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Real estate record keeping</div>
+    <div class="tl-time critical">15 years</div>
+    <div class="tl-note">Special extended retention period for all records related to real estate transactions and capital assets.</div>
+    <div class="tl-penalty high">AED 10,000 — AED 50,000</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Capital assets scheme — adjustment</div>
+    <div class="tl-time important">10 years (property) / 5 years (other)</div>
+    <div class="tl-note">Input VAT on capital assets must be monitored and adjusted annually if usage changes between taxable and exempt. 10 years for real estate, 5 years for other capital assets.</div>
+    <div class="tl-penalty med">Clawback of over-recovered input VAT</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Voluntary disclosure</div>
+    <div class="tl-time important">Within 5 years</div>
+    <div class="tl-note">Errors discovered must be corrected via voluntary disclosure. Proactive disclosure attracts lower penalties than FTA-discovered errors.</div>
+    <div class="tl-penalty med">50% reduction if voluntary</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">FTA tax assessment (statute of limitations)</div>
+    <div class="tl-time critical">5 years</div>
+    <div class="tl-note">FTA can raise assessments for up to 5 years from the end of the relevant tax period. Extended to 15 years in cases of fraud or deliberate evasion.</div>
+    <div class="tl-penalty high">Full tax + penalties + interest</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">New residential building — zero rating window</div>
+    <div class="tl-time important">Within 3 years</div>
+    <div class="tl-note">First supply of a newly constructed residential building is zero rated only if made within 3 years of construction completion. After 3 years — exempt.</div>
+    <div class="tl-penalty med">Loss of input VAT recovery</div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="tl-area">Objection to FTA assessment</div>
+    <div class="tl-time critical">20 business days</div>
+    <div class="tl-note">Taxpayer must file reconsideration request within 20 business days of receiving FTA assessment or decision. Missing this window forfeits the right to object.</div>
+    <div class="tl-penalty high">Right to appeal forfeited</div>
+  </div>
+
+</div>
+
+<!-- Section 3: Quick Fire Yes/No Rules -->
+<div class="section-title">Quick fire — yes or no VAT?</div>
+
+<div class="quickfire">
+  <div class="qf-item">
+    <div class="qf-q">Salary paid to employee</div>
+    <div class="qf-a no">No — out of scope</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Dividend received</div>
+    <div class="qf-a no">No — out of scope</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Refundable deposit</div>
+    <div class="qf-a no">No — not consideration</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Interest income (bank)</div>
+    <div class="qf-a no">No — exempt</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Arrangement fee (bank)</div>
+    <div class="qf-a yes">Yes — 5% standard rated</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Export of goods with evidence</div>
+    <div class="qf-a yes">Yes — 0% zero rated</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Services DZ to DZ</div>
+    <div class="qf-a yes">Yes — 5% standard rated</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Goods DZ to DZ (in customs)</div>
+    <div class="qf-a no">No — outside scope</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Gift under AED 500</div>
+    <div class="qf-a no">No — below threshold</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Gift over AED 500</div>
+    <div class="qf-a yes">Yes — deemed supply</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">First sale of new apartment</div>
+    <div class="qf-a cond">Zero rated — 0%</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Resale of apartment</div>
+    <div class="qf-a no">No — exempt</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Commercial rent</div>
+    <div class="qf-a yes">Yes — 5%</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Residential rent</div>
+    <div class="qf-a no">No — exempt</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">General insurance premium</div>
+    <div class="qf-a yes">Yes — 5%</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Life insurance premium</div>
+    <div class="qf-a no">No — exempt</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Bare land sale</div>
+    <div class="qf-a no">No — exempt</div>
+  </div>
+  <div class="qf-item">
+    <div class="qf-q">Construction services</div>
+    <div class="qf-a yes">Yes — 5%</div>
+  </div>
+</div>
+
+<!-- Section 4: Memory Rules -->
+<div class="section-title">Rules to memorise — advisory mnemonics</div>
+
+<div class="memory-grid">
+  <div class="memory-card">
+    <div class="memory-rule">"Earliest event always wins"</div>
+    <div class="memory-explain">Tax point = whichever comes first: supply date, invoice date, or payment date. Never wait for all three to happen.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"DZ protects goods, never services"</div>
+    <div class="memory-explain">Free zone = VAT-free only for physical goods in transit. Any service supplied — even between two DZ companies — is always 5%.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"Zero rated = free but recoverable"</div>
+    <div class="memory-explain">Zero rated charges nothing to the customer but keeps the right to recover all input VAT. It is the most commercially valuable VAT classification.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"Exempt = double pain"</div>
+    <div class="memory-explain">Exempt means zero charge out AND blocked input VAT in. The business bears the VAT on its costs with no recovery. Always more painful than zero rating.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"Applied is not registered"</div>
+    <div class="memory-explain">Only the Effective Date of Registration (EDR) matters — not when you applied, not when the TRN arrived. VAT obligations and rights begin at EDR only.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"90 days or pay the price"</div>
+    <div class="memory-explain">Export goods must leave the UAE within 90 days of supply. Miss the window, lose the zero rating — the full 5% is assessed on the sale value.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"Residential: first = zero, next = exempt"</div>
+    <div class="memory-explain">Developer's first supply of a new residential building = zero rated. Every subsequent sale or long-term lease of the same property = exempt. The 3-year window applies.</div>
+  </div>
+  <div class="memory-card">
+    <div class="memory-rule">"Reverse charge is never free for partial exempts"</div>
+    <div class="memory-explain">Partially exempt businesses cannot treat reverse charge as a wash. The irrecoverable input VAT is a hard cash cost — budget for it on every overseas service purchase.</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-left">UAE VAT — Federal Decree-Law No. 8 of 2017 & Executive Regulations</div>
+  <div class="footer-right">For advisory reference only — verify against current FTA guidance</div>
+</div>
+
+</body>
+</html>
